@@ -1,14 +1,14 @@
 # CPU Process Scheduling Simulator
 
-A C++ based CPU Process Scheduling Simulator that implements the **Round Robin (RR) Scheduling Algorithm** with file-based process input, CPU performance metrics, input validation, and Gantt chart visualization.
+A C++ based CPU Process Scheduling Simulator implementing the **Round Robin (RR) Scheduling Algorithm** with file-based input, process management, CPU performance metrics, input validation, and Gantt chart visualization.
 
 ## Features
 
-- **Round Robin Scheduling:** Preemptive CPU scheduling using a FIFO ready queue.
-- **File Handling:** Reads process details and time quantum from `processes.txt`.
+- **Round Robin Scheduling:** Implements preemptive CPU scheduling using a FIFO ready queue.
+- **File Handling:** Reads process information and time quantum from `processes.txt`.
 - **Arrival Time Management:** Handles processes arriving at different times.
-- **CPU Idle Time:** Detects and displays idle periods when no process is available.
-- **Gantt Chart:** Displays the execution sequence and timeline of processes.
+- **CPU Idle Time:** Detects and displays CPU idle periods when no process is available.
+- **Gantt Chart:** Displays the process execution sequence with a timeline.
 - **Performance Metrics:** Calculates:
   - Start Time (ST)
   - Completion Time (CT)
@@ -17,8 +17,8 @@ A C++ based CPU Process Scheduling Simulator that implements the **Round Robin (
   - Average Waiting Time
   - Average Turnaround Time
   - CPU Utilization Percentage
-- **Input Validation:** Handles invalid process counts, time quantum, duplicate process IDs, invalid arrival/burst times, missing records, and extra input data.
-- **Object-Oriented Design:** Uses a `Process` class with encapsulated process attributes and member functions.
+- **Input Validation:** Handles invalid process counts, time quantum, duplicate process IDs, invalid arrival and burst times, missing records, and extra input data.
+- **Object-Oriented Design:** Uses a `Process` class with encapsulated attributes and member functions.
 
 ## Technologies Used
 
@@ -42,7 +42,7 @@ CPU-Process-Scheduling-Simulator/
 
 ## Input Format
 
-The simulator reads process information from `processes.txt`.
+The simulator reads process details from `processes.txt`.
 
 **Format:**
 
@@ -62,15 +62,16 @@ Process_ID Arrival_Time Burst_Time
 3 4 2
 ```
 
-Where:
-- `3` = Number of processes
-- `2` = Time quantum
-- Each subsequent row contains Process ID, Arrival Time, and Burst Time.
+**Explanation:**
+- `3` represents the number of processes.
+- `2` represents the time quantum.
+- Each subsequent line contains Process ID, Arrival Time, and Burst Time.
 
 ## How to Compile and Run
 
 ### Prerequisites
-- C++ compiler (GCC / MinGW)
+
+- GCC / MinGW C++ compiler
 - C++14 or later
 
 ### Windows (MinGW)
@@ -87,7 +88,7 @@ g++ processro.cpp -o processro -std=c++14
 ./processro
 ```
 
-Make sure `processes.txt` is present in the same directory as the executable.
+**Note:** Make sure `processes.txt` is present in the same directory as the executable.
 
 ## Sample Output
 
@@ -117,16 +118,17 @@ Gantt Chart:
 CPU Utilization Percentage = 100.00%
 ```
 
-## Scheduling Logic
+## Scheduling Algorithm
 
-The Round Robin algorithm works as follows:
+The Round Robin scheduling algorithm works as follows:
 
-1. Processes are arranged according to their arrival times.
-2. Processes that have arrived are added to the ready queue.
-3. The CPU executes the process at the front of the queue for at most one time quantum.
-4. If the process is not completed, it is added to the back of the ready queue.
-5. Newly arrived processes are added to the queue as they become available.
-6. The execution continues until all processes are completed.
+1. Processes are sorted according to their arrival times.
+2. Processes that have arrived are inserted into the ready queue.
+3. The process at the front of the queue gets CPU execution for at most one time quantum.
+4. If the process is not completed, it is placed at the back of the ready queue.
+5. Newly arrived processes are added to the ready queue as they become available.
+6. If the ready queue is empty, the CPU remains idle until the next process arrives.
+7. Execution continues until all processes are completed.
 
 ## Complexity Analysis
 
@@ -141,7 +143,9 @@ Let:
 | Gantt chart generation | O(S) |
 | Additional storage | O(n + S) |
 
-Overall time complexity: **O(n log n + S)**
+**Overall Time Complexity:** O(n log n + S)
+
+**Space Complexity:** O(n + S)
 
 ## Concepts Demonstrated
 
@@ -164,4 +168,4 @@ Overall time complexity: **O(n log n + S)**
 
 ---
 
-*Developed as a C++ project to understand CPU scheduling, process management, and operating system concepts through practical implementation.*
+*Developed as a C++ project to explore CPU scheduling, process management, and operating system concepts through practical implementation.*
